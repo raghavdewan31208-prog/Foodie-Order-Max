@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FoodieHub — Good Food, Just a Click Away</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Header / Navigation -->
+  <header class="navbar" id="top">
+    <div class="container navbar-inner">
+      <a href="#home" class="logo" aria-label="FoodieHub Home">
+        <span class="logo-mark" aria-hidden="true">FH</span>
+        <span class="logo-text">Foodie<span>Hub</span></span>
+      </a>
+
+      <nav class="nav-links" id="nav-links" aria-label="Primary Navigation">
+        <a href="#home" class="nav-link">Home</a>
+        <a href="#menu" class="nav-link">Menu</a>
+        <a href="#about" class="nav-link">About</a>
+        <a href="#contact" class="nav-link">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" class="cart-btn" id="open-cart-btn" aria-label="Open shopping cart">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="9" cy="21" r="1"></circle>
+            <circle cx="20" cy="21" r="1"></circle>
+            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+          </svg>
+          <span class="cart-label">Cart</span>
+          <span class="cart-badge" id="cart-count">0</span>
+        </button>
+
+        <button type="button" class="menu-toggle" id="menu-toggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="nav-links">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <p class="hero-eyebrow">Freshly Prepared Everyday</p>
+          <h1>Good Food, Just a Click Away.</h1>
+          <p class="hero-description">
+            Order freshly cooked Indian classics, handcrafted burgers, stone-baked pizzas,
+            and chilled beverages delivered hot to your doorstep.
+          </p>
+          <div class="hero-actions">
+            <a href="#menu" class="btn btn-primary">Order Now</a>
+            <a href="#about" class="btn btn-outline">Our Kitchen</a>
+          </div>
+          <div class="hero-meta">
+            <div class="meta-item">
+              <strong>30–40 min</strong>
+              <span>Average Delivery</span>
+            </div>
+            <div class="meta-divider" aria-hidden="true"></div>
+            <div class="meta-item">
+              <strong>100% Fresh</strong>
+              <span>Cooked to Order</span>
+            </div>
+            <div class="meta-divider" aria-hidden="true"></div>
+            <div class="meta-item">
+              <strong>Free Delivery</strong>
+              <span>Orders above ₹499</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-image-wrap">
+          <img
+            src="https://images.pexels.com/photos/40690544/pexels-photo-40690544.jpeg?auto=compress&cs=tinysrgb&w=1000"
+            alt="Freshly prepared restaurant meal spread with burger, fries, and salad"
+            class="hero-image"
+            loading="eager"
+          />
+        </div>
+      </div>
+    </section>
+
+    <!-- Menu Section -->
+    <section class="section menu-section" id="menu">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2>Our Menu</h2>
+            <p class="section-subtitle">Browse by category or search for your favorite dish.</p>
+          </div>
+
+          <div class="search-box">
+            <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input
+              type="search"
+              id="search-input"
+              placeholder="Search dishes (e.g., Biryani, Pizza, Burger)..."
+              aria-label="Search food items by name"
+            />
+            <button type="button" class="clear-search-btn" id="clear-search-btn" aria-label="Clear search" hidden>&times;</button>
+          </div>
+        </div>
+
+        <!-- Category Filters -->
+        <div class="category-bar" id="category-bar" role="tablist" aria-label="Food categories">
+          <button type="button" class="category-btn active" data-category="All" role="tab" aria-selected="true">All</button>
+          <button type="button" class="category-btn" data-category="Burgers" role="tab" aria-selected="false">Burgers</button>
+          <button type="button" class="category-btn" data-category="Pizza" role="tab" aria-selected="false">Pizza</button>
+          <button type="button" class="category-btn" data-category="Indian" role="tab" aria-selected="false">Indian</button>
+          <button type="button" class="category-btn" data-category="Chinese" role="tab" aria-selected="false">Chinese</button>
+          <button type="button" class="category-btn" data-category="Desserts" role="tab" aria-selected="false">Desserts</button>
+          <button type="button" class="category-btn" data-category="Beverages" role="tab" aria-selected="false">Beverages</button>
+        </div>
+
+        <!-- Food Items Grid -->
+        <div class="menu-grid" id="menu-grid" aria-live="polite">
+          <!-- Rendered dynamically by script.js -->
+        </div>
+
+        <!-- Empty Search State -->
+        <div class="empty-state" id="menu-empty-state" hidden>
+          <p>No dishes matched your search or selected category.</p>
+          <button type="button" class="btn btn-outline" id="reset-filters-btn">Show All Dishes</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="section about-section" id="about">
+      <div class="container about-grid">
+        <div class="about-text">
+          <h2>About FoodieHub</h2>
+          <p>
+            FoodieHub started with a simple goal: bring honest, restaurant-quality meals to your
+            table without unnecessary delays or complicated menus. Every order is prepared fresh
+            using quality produce, whole spices, and hygienic kitchen practices.
+          </p>
+          <p>
+            Whether you are craving a comforting plate of Hyderabadi biryani, a crisp Margherita
+            pizza, or a quick evening burger with cold lemonade, our kitchen prepares each dish
+            right when you order.
+          </p>
+        </div>
+
+        <div class="about-highlights">
+          <div class="highlight-card">
+            <h3>Fresh Ingredients</h3>
+            <p>Daily sourced vegetables, fresh dairy, and freshly ground spices in every kitchen batch.</p>
+          </div>
+          <div class="highlight-card">
+            <h3>Hygienic Packaging</h3>
+            <p>Tamper-evident, heat-retaining boxes that keep meals warm and spill-free during transit.</p>
+          </div>
+          <div class="highlight-card">
+            <h3>Reliable Delivery</h3>
+            <p>Consistent preparation times and careful handling so your meal arrives just as intended.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="section contact-section" id="contact">
+      <div class="container contact-grid">
+        <div class="contact-info">
+          <h2>Contact Us</h2>
+          <p>
+            Have a question about an order, catering inquiry, or feedback on our food?
+            Send us a message and our team will respond promptly.
+          </p>
+          <ul class="contact-details">
+            <li><strong>Phone:</strong> +91 98765 43210</li>
+            <li><strong>Email:</strong> support@foodiehub.in</li>
+            <li><strong>Hours:</strong> Daily, 10:00 AM – 11:00 PM</li>
+            <li><strong>Address:</strong> 42 Market Road, Sector 18, Noida, UP</li>
+          </ul>
+        </div>
+
+        <form class="contact-form" id="contact-form" novalidate>
+          <div class="form-group">
+            <label for="contact-name">Your Name</label>
+            <input type="text" id="contact-name" name="name" placeholder="Enter your full name" required />
+            <span class="error-msg" id="contact-name-error"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="contact-email">Email Address</label>
+            <input type="email" id="contact-email" name="email" placeholder="you@example.com" required />
+            <span class="error-msg" id="contact-email-error"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="contact-message">Message</label>
+            <textarea id="contact-message" name="message" rows="4" placeholder="How can we help you?" required></textarea>
+            <span class="error-msg" id="contact-message-error"></span>
+          </div>
+
+          <button type="submit" class="btn btn-primary">Send Message</button>
+          <p class="form-success" id="contact-success" role="status" hidden>
+            Thank you for reaching out. Your message has been received and our team will reply shortly.
+          </p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <a href="#home" class="logo">
+          <span class="logo-mark" aria-hidden="true">FH</span>
+          <span class="logo-text">Foodie<span>Hub</span></span>
+        </a>
+        <p>Simple, freshly cooked food delivered to your door.</p>
+      </div>
+
+      <nav class="footer-links" aria-label="Footer Navigation">
+        <a href="#home">Home</a>
+        <a href="#menu">Menu</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+
+    <div class="container footer-bottom">
+      <p>&copy; <span id="footer-year">2026</span> FoodieHub. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- Backdrop for Drawer & Modal -->
+  <div class="overlay" id="overlay" hidden></div>
+
+  <!-- Shopping Cart Drawer -->
+  <aside class="cart-drawer" id="cart-drawer" aria-label="Shopping Cart" aria-hidden="true">
+    <div class="cart-header">
+      <div>
+        <h2>Your Cart</h2>
+        <p class="cart-subtitle"><span id="cart-header-count">0</span> items selected</p>
+      </div>
+      <button type="button" class="icon-btn" id="close-cart-btn" aria-label="Close cart">&times;</button>
+    </div>
+
+    <div class="cart-body" id="cart-items-container">
+      <!-- Cart items rendered by script.js -->
+    </div>
+
+    <div class="cart-footer" id="cart-footer">
+      <div class="cart-summary-rows">
+        <div class="summary-row">
+          <span>Subtotal</span>
+          <span id="cart-subtotal">₹0</span>
+        </div>
+        <div class="summary-row">
+          <span>Delivery Fee</span>
+          <span id="cart-delivery">₹0</span>
+        </div>
+        <div class="summary-row summary-total">
+          <span>Total</span>
+          <span id="cart-total">₹0</span>
+        </div>
+      </div>
+
+      <div class="cart-footer-actions">
+        <button type="button" class="btn btn-outline btn-sm" id="clear-cart-btn">Clear Cart</button>
+        <button type="button" class="btn btn-primary btn-block" id="proceed-checkout-btn">Proceed to Checkout</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Checkout Modal -->
+  <div class="modal" id="checkout-modal" role="dialog" aria-modal="true" aria-labelledby="checkout-title" hidden>
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 id="checkout-title">Checkout</h2>
+        <button type="button" class="icon-btn" id="close-checkout-btn" aria-label="Close checkout">&times;</button>
+      </div>
+
+      <!-- Checkout Form View -->
+      <div id="checkout-form-view">
+        <div class="checkout-summary">
+          <h3>Order Summary</h3>
+          <ul class="checkout-items-list" id="checkout-items-list">
+            <!-- Populated by script.js -->
+          </ul>
+          <div class="checkout-totals">
+            <div class="summary-row">
+              <span>Subtotal</span>
+              <span id="checkout-subtotal">₹0</span>
+            </div>
+            <div class="summary-row">
+              <span>Delivery Fee</span>
+              <span id="checkout-delivery">₹0</span>
+            </div>
+            <div class="summary-row summary-total">
+              <span>Total Payable (Cash on Delivery)</span>
+              <span id="checkout-total">₹0</span>
+            </div>
+          </div>
+        </div>
+
+        <form id="checkout-form" novalidate>
+          <div class="form-group">
+            <label for="customer-name">Customer Name</label>
+            <input type="text" id="customer-name" name="customerName" placeholder="e.g., Rohan Sharma" required />
+            <span class="error-msg" id="customer-name-error"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="customer-phone">Mobile Number</label>
+            <input type="tel" id="customer-phone" name="customerPhone" placeholder="10-digit mobile number" maxlength="10" required />
+            <span class="error-msg" id="customer-phone-error"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="customer-address">Delivery Address</label>
+            <textarea id="customer-address" name="customerAddress" rows="3" placeholder="House/Flat No., Street, Landmark, City" required></textarea>
+            <span class="error-msg" id="customer-address-error"></span>
+          </div>
+
+          <p class="checkout-note">Note: This is a simulated checkout. No real payment is processed.</p>
+
+          <button type="submit" class="btn btn-primary btn-block">Place Order</button>
+        </form>
+      </div>
+
+      <!-- Order Confirmation View -->
+      <div class="order-confirmation" id="order-confirmation-view" hidden>
+        <div class="confirm-icon" aria-hidden="true">&#10003;</div>
+        <h3>Order Placed Successfully</h3>
+        <p class="confirm-order-id">Order ID: <strong id="confirm-order-id"></strong></p>
+        <p class="confirm-text">
+          Thank you, <strong id="confirm-customer-name"></strong>. Your food is being prepared and
+          will be delivered to <span id="confirm-customer-address"></span> within 30–40 minutes.
+        </p>
+        <div class="confirm-total-box">
+          <span>Amount Payable on Delivery</span>
+          <strong id="confirm-order-total"></strong>
+        </div>
+        <button type="button" class="btn btn-primary btn-block" id="continue-shopping-btn">Back to Menu</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
