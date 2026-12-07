@@ -1,0 +1,36 @@
+# 🍔 Food Ordering Website
+
+A responsive, interactive front-end web application for browsing menus, managing a shopping cart, and placing food orders. Built purely with vanilla HTML, CSS, and JavaScript.
+
+## 📁 Project Structure
+
+```text
+food-ordering-website/
+├── index.html      # Main HTML structure
+├── style.css       # Styling and responsive layout
+├── script.js       # Cart state, menu filtering, and interactive logic
+└── README.md       # Project documentation
+```
+
+## ✨ Features
+
+* **Interactive Menu:** Browse categorized dishes with descriptions, prices, and images.
+* **Dynamic Cart:** Add/remove items, update quantities, and calculate totals in real time.
+* **Category Filtering & Search:** Filter menu items by category or search by name.
+* **Responsive Layout:** Works seamlessly across desktop, tablet, and mobile screens.
+* **Checkout Flow:** Order summary and confirmation handling.
+
+## 🛠️ Tech Stack
+
+* **HTML5**
+* **CSS3** (Flexbox / Grid / Media Queries)
+* **JavaScript (ES6+)**
+
+## 🚀 How to Run
+
+1. Unzip `food-ordering-website (1).zip`.
+2. Open `food-ordering-website/index.html` in any web browser (or run via VS Code Live Server).
+
+## 📄 License
+
+MIT License
